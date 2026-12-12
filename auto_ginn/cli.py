@@ -1,8 +1,7 @@
 """
 cli.py — Unified command-line interface for `auto_ginn`.
 
-Named in honor of Helen Ginn's discovery of topological conformer-label entanglement
-in atomic-resolution macromolecular ensembles.
+Automates the conformer-relabeling approach of Helen Ginn's RoPE GUI in Cartesian PDB altloc space.
 """
 
 from __future__ import annotations
@@ -419,7 +418,7 @@ def _cmd_check_config(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     epilog = (
-        "Named in honor of Helen Ginn's discovery of topological conformer-label entanglement.\n"
+        "Automates the conformer-relabeling approach of Helen Ginn's RoPE GUI in Cartesian altloc space.\n"
         "Local compute paths may be configured in './compute_settings.sourceme' (parsed directly\n"
         "by Python with no shell required; see 'compute_settings.sourceme.template')."
     )

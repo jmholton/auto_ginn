@@ -8,13 +8,11 @@
 
 ---
 
-## Naming & Attribution — In Honor of Helen Ginn
+## Naming & Scope
 
-`auto_ginn` is named in honor of **Helen Ginn**, whose **RoPE (*Representation of Protein Ensembles*)** work originated the central insight that persistent geometric strain and steric clashes in atomic-resolution multi-conformer crystal structures often arise from **topological conformer-label entanglement across local covalent hinges** rather than bad atomic coordinates—and can be resolved by reconnecting conformer trajectories consistently across the polypeptide graph.
+Helen Ginn was the first to notice the conformer-tangling problem in *VagaBond*, and later wrote her interactive *RoPE* GUI ([`ginnm/rope`](https://github.com/ginnm/rope)) for the Untangle Challenge. `auto_ginn` automates that conformer-relabeling approach while keeping a distinct name from *RoPE* / *VagaBond*.
 
-We name this package **`auto_ginn`** (rather than `auto_rope`) to honor Helen Ginn's discovery while avoiding confusion with her torsion-space *RoPE* / *Vagabond* software ([`ginnm/rope`](https://github.com/ginnm/rope)):
-- **`auto_ginn` operates directly in Cartesian PDB `altloc` space** across heterogeneous ("bouquet") conformer multiplicities ($K_r \ge 1$ varying per residue), pairing combinatorial covalent/steric graph untangling with the **Common-Scale Nat Objective** (`auto_ginn/nats.py`), Disguised-Bouquet solvent `altloc` voting (`auto_ginn/waters.py`), multi-conformer Ringer scans (`auto_ginn/ringer.py`, after Lang, Ng, Fraser, Corn, Echols, Sales, Holton & Alber, *Protein Sci.* **19**, 1420–1431, 2010), and closed-form multi-branch sidechain inverse kinematics (`auto_ginn/ik.py`).
-- **Zero C++ / External Solver Dependencies:** Its core geometric untangler, pinch-hinge super-domain enumerator, Common-Scale Nat scoring math, crystallographic symmetry layer, riding-hydrogen/histidine toolkit, and Disguised-Bouquet water voter run in **100% pure Python 3 standard library**, while map-driven MTZ operations use `numpy` and `gemmi` (or `phenix.python`).
+`auto_ginn` operates directly on Cartesian PDB `altloc` coordinates across heterogeneous ("bouquet") conformer multiplicities ($K_r \ge 1$ varying per residue). Its core graph untangler, pinch-hinge super-domain enumerator, Common-Scale Nat math, symmetry layer, riding-H/histidine tools, and Disguised-Bouquet water voter use only the **Python 3 standard library**; map-driven MTZ operations and multi-conformer Ringer scans (Lang et al., *Protein Sci.* **19**, 1420–1431, 2010) use `numpy` and `gemmi` (or `phenix.python`).
 
 ---
 

@@ -1,12 +1,9 @@
 """
 auto_ginn — Automated Multi-Conformer Macromolecular Untangling.
 
-Named in honor of Helen Ginn, whose RoPE (Representation of Protein Ensembles) work
-originated the insight that persistent geometric strain and steric clashes in
-atomic-resolution multi-conformer crystal structures often stem from topological
-conformer-label entanglement across local covalent hinges — while distinguishing
-this Cartesian/altloc-graph, solvent-bouquet, Common-Scale Nat, Ringer, and IK
-package from her torsion-space RoPE / Vagabond software.
+Helen Ginn was the first to notice the conformer-tangling problem in VagaBond and
+later implemented interactive relabeling in her RoPE GUI; `auto_ginn` automates that
+approach directly on Cartesian PDB `altloc` ensembles.
 
 Core modules (`core`, `symmetry`, `pdb_io`, `waters`, `hydrogens`, `hinge_domains`,
 `config`, and the pure-Python Common-Scale Nat math in `nats`) run in 100% Python 3

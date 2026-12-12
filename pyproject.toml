@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "auto-ginn"
 version = "0.2.0"
-description = "Automated multi-conformer macromolecular untangling, Common-Scale Nat scoring (wE_v2 + 3D Euler characteristic + shell-weighted R-free), water bouquet voting, Ringer rotamer search, and multi-branch inverse kinematics — named in honor of Helen Ginn"
+description = "Automated multi-conformer macromolecular untangling, Common-Scale Nat scoring, water bouquet voting, Ringer rotamer search, and multi-branch inverse kinematics"
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}

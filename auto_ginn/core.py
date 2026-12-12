@@ -1,10 +1,8 @@
 """
 core.py — Stage-1 Mode-A Heterogeneous Multi-Conformer Untangler.
 
-Named in honor of Helen Ginn's discovery of topological conformer-label entanglement
-in macromolecular crystal ensembles, generalized to arbitrary heterogeneous conformer
-multiplicities (`K_r >= 1` per residue across arbitrary chains and space groups) in
-Cartesian PDB space:
+Automates conformer-label untangling across heterogeneous conformer multiplicities
+(`K_r >= 1` per residue across arbitrary chains and space groups) in Cartesian PDB space:
   - Pure altloc-letter reassignment (Mode A): preserves exact `(x, y, z, occ, B, ANISOU)`
     with zero conformer cloning. Riding H atoms move rigidly with their heavy parent.
   - Hard residue-skipping peptide-bond veto (`skip_link_cutoff = 3.05 A` vs Phenix `3.00 A`).
