@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auto-ginn"
+version = "0.2.0"
+description = "Automated multi-conformer macromolecular untangling, Common-Scale Nat scoring (wE_v2 + 3D Euler characteristic + shell-weighted R-free), water bouquet voting, Ringer rotamer search, and multi-branch inverse kinematics — named in honor of Helen Ginn"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+  {name = "James Holton"}
+]
+keywords = [
+  "crystallography",
+  "structural-biology",
+  "multi-conformer",
+  "altloc",
+  "untangling",
+  "nats",
+  "Euler-characteristic",
+  "Ringer",
+  "inverse-kinematics",
+  "water-modeling"
+]
+dependencies = []
+
+[project.optional-dependencies]
+maps = [
+  "numpy>=1.22",
+  "scipy>=1.8",
+  "gemmi>=0.6.0"
+]
+dev = [
+  "pytest>=7.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/jmholton/auto_ginn"
+Repository = "https://github.com/jmholton/auto_ginn"
+
+[project.scripts]
+auto_ginn = "auto_ginn.cli:main"
+auto-ginn = "auto_ginn.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["auto_ginn*"]

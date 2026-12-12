@@ -1,0 +1,42 @@
+# compute_settings.sourceme -- local site & cluster settings for auto_ginn
+#
+# Optional: without this file, auto_ginn runs every command on the local machine
+# using the programs (`phenix.refine`, `phenix.python`, `surfnturf`) already on
+# your PATH, with core Mode-A untangling, Common-Scale Nat math, and water bouquet
+# voting requiring only standard Python 3.
+#
+# Copy this template to `compute_settings.sourceme` in your working directory
+# (or point `--config` / `AUTO_GINN_CONFIG` at a copy) to specify local binary
+# locations, scratch storage, worker counts, or cluster dispatch prefixes.
+#
+# Format note:
+#   Parsed directly by Python (`auto_ginn.config.ComputeSettings.load`) with NO
+#   shell required, while remaining valid tcsh `set key = "value"` syntax (following
+#   the `bespoke_amber_restraints` convention). Plain `key = value` and bash
+#   `export KEY="value"` lines are accepted equivalently.
+
+# --- Crystallographic & Python executables (default: discovered on PATH) ---
+set phenix_refine   = "phenix.refine"
+set phenix_python   = "phenix.python"
+set surfnturf_cmd   = "surfnturf"
+
+# Optional external geometry validation scripts (leave empty to use built-in evaluator)
+set geometry_scorer = ""
+set wev2_script     = ""
+
+# --- Local scratch directory for temporary refinement files (`CCP4_SCR` / `TMPDIR`) ---
+# Leave empty to use the OS default temporary directory, or set e.g. "/dev/shm" on Linux.
+set scratch_dir     = ""
+
+# --- Concurrency & optional cluster job-dispatch prefixes ---
+# `max_workers` controls local parallel candidate scoring; `omp_threads` caps threads per job.
+set max_workers     = 4
+set omp_threads     = 1
+
+# Optional command prefix for dispatching individual CPU tasks (e.g. "srun -n 1 -c 1")
+set srun_cpu        = ""
+
+# Optional batch submission command & queue/partition for array workflows (e.g. "sbatch")
+set sbatch_cmd      = ""
+set batch_partition = ""
+set batch_extra_args = ""

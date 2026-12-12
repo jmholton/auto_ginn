@@ -1,0 +1,15 @@
+#! /bin/tcsh -f
+# Example crystal/project properties file in `.sourceme` format.
+# Parsed directly by `auto_ginn.parse_sourceme_file()` in pure Python — no shell required!
+
+set project_name    = "example_multiconf_target"
+set pdb_in          = "inputs/starting_ensemble.pdb"
+set mtz_in          = "inputs/reflections.mtz"
+set eff_files       = ( inputs/refinement_params.eff )
+
+# Optional histidine protonation & ring-orientation overrides:
+set his_orient      = ( A:54=M )
+set his_states      = ( A:54=HID )
+
+# Disguised-Bouquet water voting energy cutoff (kcal/mol):
+set water_e_cut     = -1.0

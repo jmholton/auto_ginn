@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 610" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">auto_ginn — Multi-Conformer Macromolecular Untangling Overview</title>
+  <desc id="desc">Schematic showing how auto_ginn resolves tangled altloc conformers across sub-0.08 Angstrom spatial pinch hinges, disguised-bouquet solvent blind spots, and trapped rotamers using a dimensionless Common-Scale Nat objective.</desc>
+
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .card-shadow { filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.06)); }
+    </style>
+
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="nat-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Canvas Card (high contrast in both GitHub light & dark themes) -->
+  <rect x="4" y="4" width="1152" height="602" rx="16" fill="url(#bg-grad)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="580" y="38" text-anchor="middle" class="font-sans" font-size="22" font-weight="700" fill="#0f172a">
+    auto_ginn — Multi-Conformer Macromolecular Untangling on a Common Nat Scale
+  </text>
+  <text x="580" y="61" text-anchor="middle" class="font-sans" font-size="13.5" fill="#475569">
+    Cartesian altloc-graph untangling, sub-0.08 &#197; pinch-hinge super-domains, Disguised-Bouquet water physics, Ringer &amp; closed-form IK
+  </text>
+
+  <!-- ================================================================== -->
+  <!-- PANEL 1 (LEFT): TANGLED ENSEMBLE                                   -->
+  <!-- ================================================================== -->
+  <g class="card-shadow">
+    <rect x="24" y="80" width="346" height="292" rx="12" fill="#ffffff" stroke="#fca5a5" stroke-width="1.75"/>
+    <rect x="24" y="80" width="346" height="36" rx="12" fill="#fef2f2"/>
+    <rect x="24" y="104" width="346" height="12" fill="#fef2f2"/>
+    <line x1="24" y1="116" x2="370" y2="116" stroke="#fecaca" stroke-width="1"/>
+  </g>
+  <text x="197" y="103" text-anchor="middle" class="font-sans" font-size="14" font-weight="700" fill="#991b1b">
+    1. Tangled Multi-Conformer Input
+  </text>
+
+  <!-- Conformer Legend inside Left Panel -->
+  <circle cx="48" cy="134" r="5" fill="#dc2626"/>
+  <text x="58" y="138" class="font-sans" font-size="11.5" font-weight="600" fill="#991b1b">altloc A (high-B)</text>
+  <circle cx="168" cy="134" r="5" fill="#2563eb"/>
+  <text x="178" y="138" class="font-sans" font-size="11.5" font-weight="600" fill="#1e40af">altloc B (low-B)</text>
+
+  <!-- Pinch Hinge Highlight Zone -->
+  <circle cx="195" cy="198" r="21" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="195" y="169" text-anchor="middle" class="font-sans" font-size="10.5" font-weight="700" fill="#b45309">
+    &lt; 0.08 &#197; pinch hinge
+  </text>
+
+  <!-- Tangled Trajectories: Left side physical upper=Red(A), lower=Blue(B); AFTER pinch labels swap! -->
+  <!-- Upper physical curve: Red on left -> swaps to Blue on right -->
+  <path d="M 48 172 C 105 162, 150 188, 195 198" fill="none" stroke="#dc2626" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M 195 198 C 240 208, 285 164, 344 170" fill="none" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+
+  <!-- Lower physical curve: Blue on left -> swaps to Red on right -->
+  <path d="M 48 226 C 105 236, 150 208, 195 198" fill="none" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M 195 198 C 240 188, 285 234, 344 226" fill="none" stroke="#dc2626" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arrow-red)"/>
+
+  <!-- Label Swap Callout -->
+  <text x="315" y="156" text-anchor="middle" class="font-mono" font-size="10.5" font-weight="700" fill="#1e40af">labeled B!</text>
+  <text x="315" y="246" text-anchor="middle" class="font-mono" font-size="10.5" font-weight="700" fill="#991b1b">labeled A!</text>
+
+  <!-- Strained Cross-Wired Disulfide & Orphan Water Callouts -->
+  <line x1="96" y1="170" x2="275" y2="223" stroke="#eab308" stroke-width="2.2" stroke-dasharray="4,3"/>
+  <text x="120" y="254" class="font-sans" font-size="10.5" font-weight="600" fill="#854d0e">
+    &#9888; Cross-wired Cys S&#8211;S &amp; mismatched B-factors
+  </text>
+
+  <!-- Blind-spot Orphan Water & Unmodeled +mFo-DFc Peak -->
+  <rect x="38" y="266" width="318" height="94" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1"/>
+  <circle cx="58" cy="287" r="7" fill="#9333ea" fill-opacity="0.2" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="58" y="291" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="#6b21a8">G</text>
+  <text x="73" y="285" class="font-sans" font-size="11" font-weight="600" fill="#881337">
+    Blind-spot water (altloc G) inside {B,C,D,Q}
+  </text>
+  <text x="73" y="300" class="font-sans" font-size="10.5" fill="#9f1239">
+    0 software repulsion, yet clashes in 100% of cells
+  </text>
+
+  <circle cx="58" cy="330" r="7" fill="#16a34a" fill-opacity="0.15" stroke="#15803d" stroke-width="1.4" stroke-dasharray="2.5,2"/>
+  <text x="58" y="333" text-anchor="middle" class="font-mono" font-size="8.5" font-weight="700" fill="#15803d">+&#963;</text>
+  <text x="73" y="327" class="font-sans" font-size="11" font-weight="600" fill="#881337">
+    Dummy water masking unmodeled sidechain tip
+  </text>
+  <text x="73" y="343" class="font-sans" font-size="10.5" fill="#9f1239">
+    0-cycle F_model invariant across &lt; 0.08 &#197; pinch (LGD = 13)
+  </text>
+
+  <!-- Arrow Panel 1 -> Panel 2 -->
+  <line x1="374" y1="226" x2="399" y2="226" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrow-indigo)"/>
+
+  <!-- ================================================================== -->
+  <!-- PANEL 2 (CENTER): COMMON-SCALE NAT OBJECTIVE                       -->
+  <!-- ================================================================== -->
+  <g class="card-shadow">
+    <rect x="405" y="80" width="350" height="292" rx="12" fill="url(#nat-grad)" stroke="#818cf8" stroke-width="1.85"/>
+    <rect x="405" y="80" width="350" height="36" rx="12" fill="#4f46e5"/>
+    <rect x="405" y="104" width="350" height="12" fill="#4f46e5"/>
+  </g>
+  <text x="580" y="103" text-anchor="middle" class="font-sans" font-size="14" font-weight="700" fill="#ffffff">
+    2. Common-Scale Nat Gate (nats.py)
+  </text>
+
+  <!-- Main Equation Pill -->
+  <rect x="421" y="126" width="318" height="54" rx="9" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.3"/>
+  <text x="580" y="147" text-anchor="middle" class="font-mono" font-size="13.5" font-weight="700" fill="#1e1b4b">
+    &#916;S_total = &#916;S_geom + &#916;S_EC + &#916;S_R &lt; 0
+  </text>
+  <text x="580" y="168" text-anchor="middle" class="font-sans" font-size="11" fill="#4338ca">
+    1 nat = &#8722;ln P (e : 1 &#8776; 2.72 : 1 odds) &#8226; zero arbitrary wxc weight
+  </text>
+
+  <!-- Term 1: Geometry Nats -->
+  <rect x="421" y="189" width="318" height="53" rx="8" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="433" y="208" class="font-mono" font-size="11.5" font-weight="700" fill="#312e81">&#916;S_geom = &#189; &#916;z&#178;</text>
+  <text x="556" y="208" class="font-sans" font-size="11" font-weight="600" fill="#4338ca">(All-Outlier Restraints)</text>
+  <text x="433" y="228" class="font-sans" font-size="10.8" fill="#334155">
+    Quadratic wE_v2 + cross-altloc NB_phys + 3.05 &#197; skip veto
+  </text>
+
+  <!-- Term 2: 3D Euler Characteristic Nats -->
+  <rect x="421" y="249" width="318" height="53" rx="8" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="433" y="268" class="font-mono" font-size="11.5" font-weight="700" fill="#312e81">&#916;S_EC = &#8722;ln P_EC(u_max)</text>
+  <text x="600" y="268" class="font-sans" font-size="11" font-weight="600" fill="#4338ca">(3D mFo&#8722;DFc Peaks)</text>
+  <text x="433" y="288" class="font-sans" font-size="10.8" fill="#334155">
+    Adler&#8211;Taylor 3D GRF Euler characteristic vetoes &gt;5.5&#963; forks
+  </text>
+
+  <!-- Term 3: Shell-Weighted R-free Nats -->
+  <rect x="421" y="309" width="318" height="53" rx="8" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="433" y="328" class="font-mono" font-size="11.5" font-weight="700" fill="#312e81">&#916;S_R &#8733; N_free &#916;R_free / R_free</text>
+  <text x="633" y="328" class="font-sans" font-size="11" font-weight="600" fill="#4338ca">(6-Dec Shells)</text>
+  <text x="433" y="348" class="font-sans" font-size="10.8" fill="#334155">
+    Bonded B-factor coupling across pinches resolves LGD &#8594; 1
+  </text>
+
+  <!-- Arrow Panel 2 -> Panel 3 -->
+  <line x1="759" y1="226" x2="784" y2="226" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrow-indigo)"/>
+
+  <!-- ================================================================== -->
+  <!-- PANEL 3 (RIGHT): UNTANGLED PHYSICAL ENSEMBLE                       -->
+  <!-- ================================================================== -->
+  <g class="card-shadow">
+    <rect x="790" y="80" width="346" height="292" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.75"/>
+    <rect x="790" y="80" width="346" height="36" rx="12" fill="#ecfdf5"/>
+    <rect x="790" y="104" width="346" height="12" fill="#ecfdf5"/>
+    <line x1="790" y1="116" x2="1136" y2="116" stroke="#a7f3d0" stroke-width="1"/>
+  </g>
+  <text x="963" y="103" text-anchor="middle" class="font-sans" font-size="14" font-weight="700" fill="#065f46">
+    3. Untangled Physical Ensemble
+  </text>
+
+  <text x="963" y="137" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="600" fill="#047857">
+    Consistent conformer trajectories &amp; B-factor envelopes
+  </text>
+
+  <!-- Resolved Pinch Zone -->
+  <circle cx="961" cy="198" r="19" fill="#d1fae5" stroke="#10b981" stroke-width="1.4"/>
+
+  <!-- Untangled Smooth Pathways: Continuous Red (A->A) and Continuous Blue (B->B) -->
+  <path d="M 814 172 C 871 162, 916 188, 961 198 C 1006 208, 1051 234, 1110 226" fill="none" stroke="#dc2626" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arrow-red)"/>
+  <path d="M 814 226 C 871 236, 916 208, 961 198 C 1006 188, 1051 164, 1110 170" fill="none" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+
+  <text x="1084" y="156" text-anchor="middle" class="font-mono" font-size="10.5" font-weight="700" fill="#1e40af">altloc B</text>
+  <text x="1084" y="246" text-anchor="middle" class="font-mono" font-size="10.5" font-weight="700" fill="#991b1b">altloc A</text>
+
+  <!-- Clean Matched Disulfide -->
+  <line x1="862" y1="171" x2="1044" y2="223" stroke="#10b981" stroke-width="2.2"/>
+  <text x="963" y="255" text-anchor="middle" class="font-sans" font-size="10.5" font-weight="600" fill="#065f46">
+    &#10003; Partnered Cys S&#8211;S super-domains &amp; 0 skip-links
+  </text>
+
+  <!-- Clean Water & IK Sidechain Box -->
+  <rect x="804" y="266" width="318" height="94" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+  <circle cx="824" cy="287" r="7" fill="#2563eb" fill-opacity="0.18" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="824" y="291" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="#1e40af">B</text>
+  <text x="839" y="285" class="font-sans" font-size="11" font-weight="600" fill="#065f46">
+    Tethered H-bonded water (E &lt; &#8722;1.0 kcal/mol)
+  </text>
+  <text x="839" y="300" class="font-sans" font-size="10.5" fill="#047857">
+    Obeys q_water + &#931; q_clashing_prot &lt; 0.995 across 230 SGs
+  </text>
+
+  <circle cx="824" cy="330" r="7" fill="#059669" fill-opacity="0.2" stroke="#047857" stroke-width="1.5"/>
+  <text x="824" y="333" text-anchor="middle" class="font-mono" font-size="8.5" font-weight="700" fill="#065f46">&#967;</text>
+  <text x="839" y="327" class="font-sans" font-size="11" font-weight="600" fill="#065f46">
+    Ringer + Closed-Form Multi-Branch IK (Hold &#8594; Release)
+  </text>
+  <text x="839" y="343" class="font-sans" font-size="10.5" fill="#047857">
+    Sidechains capture former dummy-water peaks; ANISOU rotated
+  </text>
+
+  <!-- ================================================================== -->
+  <!-- BOTTOM PIPELINE STRIP: 5 MODULAR CLI / PYTHON STAGES               -->
+  <!-- ================================================================== -->
+  <rect x="24" y="388" width="1112" height="198" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" class="card-shadow"/>
+  <text x="44" y="414" class="font-sans" font-size="13.5" font-weight="700" fill="#0f172a">
+    Modular Pipeline (Pure-Python Core + Optional gemmi/Phenix Map &amp; Refinement Drivers via compute_settings.sourceme)
+  </text>
+
+  <!-- Stage Box 1 -->
+  <rect x="40" y="428" width="198" height="142" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+  <rect x="40" y="428" width="198" height="28" rx="10" fill="#334155"/>
+  <rect x="40" y="446" width="198" height="10" fill="#334155"/>
+  <text x="139" y="447" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="700" fill="#ffffff">1. untangle</text>
+  <text x="52" y="476" class="font-sans" font-size="11.5" font-weight="700" fill="#0f172a">0-Cycle Mode-A Graph</text>
+  <text x="52" y="495" class="font-sans" font-size="10.5" fill="#475569">&#8226; Variable K_r &#8712; [1..22]</text>
+  <text x="52" y="512" class="font-sans" font-size="10.5" fill="#475569">&#8226; Subtrees, segments &amp; S&#8211;S</text>
+  <text x="52" y="529" class="font-sans" font-size="10.5" fill="#475569">&#8226; 0.0000% 0-mc F_model shift</text>
+  <text x="52" y="546" class="font-sans" font-size="10.5" fill="#475569">&#8226; Hard 3.05 &#197; skip-link veto</text>
+
+  <line x1="241" y1="499" x2="255" y2="499" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Stage Box 2 -->
+  <rect x="260" y="428" width="198" height="142" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="1.4"/>
+  <rect x="260" y="428" width="198" height="28" rx="10" fill="#4338ca"/>
+  <rect x="260" y="446" width="198" height="10" fill="#4338ca"/>
+  <text x="359" y="447" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="700" fill="#ffffff">2. nats-untangle</text>
+  <text x="272" y="476" class="font-sans" font-size="11.5" font-weight="700" fill="#1e1b4b">Pinch &amp; Super-Domains</text>
+  <text x="272" y="495" class="font-sans" font-size="10.5" fill="#312e81">&#8226; &lt; 0.16 &#197; pinch-valley cuts</text>
+  <text x="272" y="512" class="font-sans" font-size="10.5" fill="#312e81">&#8226; 2-interval S&#8211;S (pull/keep)</text>
+  <text x="272" y="529" class="font-sans" font-size="10.5" fill="#312e81">&#8226; 3D FOFCWT Euler nats</text>
+  <text x="272" y="546" class="font-sans" font-size="10.5" fill="#312e81">&#8226; Standalone nats-score gate</text>
+
+  <line x1="461" y1="499" x2="475" y2="499" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Stage Box 3 -->
+  <rect x="480" y="428" width="198" height="142" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.3"/>
+  <rect x="480" y="428" width="198" height="28" rx="10" fill="#0369a1"/>
+  <rect x="480" y="446" width="198" height="10" fill="#0369a1"/>
+  <text x="579" y="447" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="700" fill="#ffffff">3. waters</text>
+  <text x="492" y="476" class="font-sans" font-size="11.5" font-weight="700" fill="#0c4a6e">Disguised-Bouquet Voter</text>
+  <text x="492" y="495" class="font-sans" font-size="10.5" fill="#075985">&#8226; Neighbor-altloc BFS tether</text>
+  <text x="492" y="512" class="font-sans" font-size="10.5" fill="#075985">&#8226; Full-bouquet disguise cost</text>
+  <text x="492" y="529" class="font-sans" font-size="10.5" fill="#075985">&#8226; e_cut = &#8722;1.0 vs 0.000 base</text>
+  <text x="492" y="546" class="font-sans" font-size="10.5" fill="#075985">&#8226; Groupwise occ &lt; 0.995 cap</text>
+
+  <line x1="681" y1="499" x2="695" y2="499" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Stage Box 4 -->
+  <rect x="700" y="428" width="198" height="142" rx="10" fill="#fdf4ff" stroke="#e879f9" stroke-width="1.3"/>
+  <rect x="700" y="428" width="198" height="28" rx="10" fill="#86198f"/>
+  <rect x="700" y="446" width="198" height="10" fill="#86198f"/>
+  <text x="799" y="447" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="700" fill="#ffffff">4. ringer / his-setup</text>
+  <text x="712" y="476" class="font-sans" font-size="11.5" font-weight="700" fill="#4a044e">Rotamer &amp; H/His Physics</text>
+  <text x="712" y="495" class="font-sans" font-size="10.5" fill="#701a75">&#8226; Per-stem 2mFo&#8722;DFc Ringer</text>
+  <text x="712" y="512" class="font-sans" font-size="10.5" fill="#701a75">&#8226; Captures dummy-HOH peaks</text>
+  <text x="712" y="529" class="font-sans" font-size="10.5" fill="#701a75">&#8226; His M/P flip + HID/HIE/HIP</text>
+  <text x="712" y="546" class="font-sans" font-size="10.5" fill="#701a75">&#8226; Lossless U&apos; = R U R^T</text>
+
+  <line x1="901" y1="499" x2="915" y2="499" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Stage Box 5 -->
+  <rect x="920" y="428" width="200" height="142" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+  <rect x="920" y="428" width="200" height="28" rx="10" fill="#047857"/>
+  <rect x="920" y="446" width="200" height="10" fill="#047857"/>
+  <text x="1020" y="447" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="700" fill="#ffffff">5. ik-sweep / hold</text>
+  <text x="932" y="476" class="font-sans" font-size="11.5" font-weight="700" fill="#064e3b">Closed-Form Sidechain IK</text>
+  <text x="932" y="495" class="font-sans" font-size="10.5" fill="#065f46">&#8226; 4-branch Arg/Lys exact IK</text>
+  <text x="932" y="512" class="font-sans" font-size="10.5" fill="#065f46">&#8226; 2-branch Glu/Gln exact IK</text>
+  <text x="932" y="529" class="font-sans" font-size="10.5" fill="#065f46">&#8226; IT92 0.30 &#197; density residual</text>
+  <text x="932" y="546" class="font-sans" font-size="10.5" fill="#065f46">&#8226; Harmonic Hold &#8594; Release</text>
+</svg>

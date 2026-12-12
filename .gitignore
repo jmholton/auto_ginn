@@ -1,0 +1,21 @@
+# Python bytecode & packaging artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Site-local compute settings (keep compute_settings.sourceme.template tracked!)
+compute_settings.sourceme
+*.local.sourceme
+
+# Temporary crystallographic refinement scratch outputs
+*.tmp.pdb
+*.pre_wat.pdb
+*.stage1_tmp.pdb
+work_*/
