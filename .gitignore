@@ -19,3 +19,5 @@ compute_settings.sourceme
 *.pre_wat.pdb
 *.stage1_tmp.pdb
 work_*/
+# site-local settings (never committed)
+settings.local
